@@ -1,9 +1,6 @@
 // src/components/home/booking/BookingForm.tsx
-import {
-  FaCheckCircle,
-  FaHome,
-  FaClock,
-} from "react-icons/fa";
+import { Suspense } from "react";
+import { FaCheckCircle, FaHome, FaClock } from "react-icons/fa";
 import styles from "./BookingForm.module.css";
 import ServiceRequestForm from "@/components/ui/ServiceRequestForm";
 
@@ -58,8 +55,10 @@ export default function BookingForm() {
             </div>
           </div>
 
-          {/* RIGHT FORM (imported component) */}
-          <ServiceRequestForm />
+          {/* RIGHT FORM — wrapped in Suspense for useSearchParams */}
+          <Suspense fallback={<div style={{ minHeight: 400 }} />}>
+            <ServiceRequestForm />
+          </Suspense>
         </div>
       </div>
     </section>

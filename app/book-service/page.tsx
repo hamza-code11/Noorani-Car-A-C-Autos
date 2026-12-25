@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import BookingForm from "@/components/home/booking/BookingForm";
 import { BRAND } from "@/config/brand";
-import styles from "./BookService.module.css";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: `Book a Service | ${BRAND.name}`,
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function BookServicePage() {
   return (
-    <div className={styles.page}>
+    <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
       <BookingForm />
-    </div>
+    </Suspense>
   );
 }
