@@ -1,0 +1,39 @@
+/* src/styles/tokens.css */
+:root {
+  /* ==============================
+     FONT FAMILIES
+     ============================== */
+  --font-regular: var(--font-noorani), sans-serif;
+  --font-bold: var(--font-noorani), sans-serif;
+  --font-extrabold: var(--font-noorani), sans-serif;
+
+  /* ==============================
+     FONT SIZES
+     ============================== */
+  --font-xs: 11px;
+  --font-sm: 13px;
+  --font-md: 15px;
+  --font-lg: 18px;
+  --font-xl: 20px;
+  --font-2xl: 24px;
+  --font-3xl: 28px;
+  --font-4xl: 32px;
+
+  /* ==============================
+     SPACING
+     ============================== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* ==============================
+     RADIUS
+     ============================== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+}

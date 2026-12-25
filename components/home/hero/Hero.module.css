@@ -1,0 +1,240 @@
+/* src/components/home/hero/Hero.module.css */
+.hero {
+  background: #050505;
+}
+
+/* ============ STAGE ============ */
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  isolation: isolate;
+}
+
+/* Background image */
+.bgImage {
+  position: absolute;
+  inset: 0;
+  background: url("/hero/01.JPEG") center right / cover no-repeat;
+  z-index: -2;
+}
+
+/* Left dark gradient so text readable rahe */
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 5, 0.96) 0%,
+    rgba(5, 5, 5, 0.85) 35%,
+    rgba(5, 5, 5, 0.35) 65%,
+    rgba(5, 5, 5, 0.15) 100%
+  );
+  z-index: -1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px var(--spacing-lg) 88px;
+}
+
+.content {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-bold);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e6e6ea;
+}
+
+.eyebrowLine {
+  display: inline-block;
+  width: 90px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Title ---------- */
+.title {
+  color: #fff;
+  font-family: var(--font-extrabold);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(42px, 6vw, 82px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.title span {
+  display: block;
+  color: var(--accent-primary);
+}
+
+/* ---------- Tagline ---------- */
+.tagline {
+  font-family: var(--font-bold);
+  font-style: italic;
+  font-size: var(--font-xl);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f2f2f4;
+}
+
+/* ---------- Trust row ---------- */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: var(--spacing-sm) 0;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: var(--spacing-md);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.trustItem:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.trustIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.trustText {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-bold);
+  font-size: var(--font-xs);
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #d9d9de;
+}
+
+.trustText strong {
+  font-size: var(--font-sm);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-bold);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s,
+    border-color 0.2s;
+}
+
+.primaryBtn {
+  background: var(--accent-primary);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(213, 15, 29, 0.45);
+}
+
+.primaryBtn:hover {
+  background: #b70a16;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(213, 15, 29, 0.6);
+}
+
+.secondaryBtn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .stage {
+    min-height: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 56px var(--spacing-md) 64px;
+  }
+  .trustItem {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    min-height: 520px;
+  }
+  .title {
+    font-size: clamp(34px, 10vw, 48px);
+  }
+  .tagline {
+    font-size: var(--font-md);
+  }
+  .eyebrowLine {
+    width: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+  .actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}

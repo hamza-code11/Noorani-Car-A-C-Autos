@@ -1,0 +1,93 @@
+// src/config/parts.ts
+export const PART_CATEGORIES = [
+  "All",
+  "A/C Parts",
+  "Engine Parts",
+  "Brake Parts",
+  "Oils & Filters",
+  "Electrical",
+];
+
+export const PARTS = [
+  {
+    id: "ac-compressor",
+    name: "A/C Compressor",
+    category: "A/C Parts",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 12,500",
+  },
+  {
+    id: "ac-condenser",
+    name: "A/C Condenser",
+    category: "A/C Parts",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 8,500",
+  },
+  {
+    id: "engine-timing-kit",
+    name: "Timing Belt Kit",
+    category: "Engine Parts",
+    delivery: "shop",
+    image: "/parts/01.jpg",
+    price: "Rs. 6,000",
+  },
+  {
+    id: "engine-air-filter",
+    name: "Air Filter",
+    category: "Engine Parts",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 1,500",
+  },
+  {
+    id: "brake-pads",
+    name: "Brake Pads",
+    category: "Brake Parts",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 3,200",
+  },
+  {
+    id: "brake-discs",
+    name: "Brake Discs",
+    category: "Brake Parts",
+    delivery: "shop",
+    image: "/parts/01.jpg",
+    price: "Rs. 7,000",
+  },
+  {
+    id: "engine-oil",
+    name: "Engine Oil",
+    category: "Oils & Filters",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 4,000",
+  },
+  {
+    id: "oil-filters",
+    name: "Oil Filter",
+    category: "Oils & Filters",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 800",
+  },
+  {
+    id: "battery",
+    name: "Car Battery",
+    category: "Electrical",
+    delivery: "shop",
+    image: "/parts/01.jpg",
+    price: "Rs. 18,000",
+  },
+  {
+    id: "spark-plugs",
+    name: "Spark Plugs",
+    category: "Electrical",
+    delivery: "home",
+    image: "/parts/01.jpg",
+    price: "Rs. 1,200",
+  },
+];
+

@@ -1,0 +1,83 @@
+/* src/styles/colors.css */
+
+/* ==============================
+   LIGHT THEME (Default)
+   ============================== */
+:root {
+  /* Backgrounds */
+  --bg-primary: #F7F7F8;
+  --bg-secondary: #EFEFF1;
+  --bg-tertiary: #E5E5E8;
+  --bg-card: #FFFFFF;
+  --bg-input: #FAFAFB;
+
+  /* Text */
+  --text-primary: #0B0B0C;
+  --text-secondary: #55555C;
+  --text-muted: #7E7E86;
+  --text-light: #A6A6AD;
+
+  /* Borders */
+  --border-color: #DEDEE2;
+  --border-light: #ECECEF;
+  --border-focus: #D50F1D;
+
+  /* Brand Colors */
+  --accent-primary: #D50F1D;
+  --accent-primary-dark: #9E0813;
+  --accent-primary-light: #FF3B47;
+  --accent-secondary: #F27A81;
+  --accent-tertiary: #F9BEC2;
+  --accent-ultra-light: #FDEBEC;
+
+  /* Status Colors */
+  --success: #1F8A4C;
+  --success-light: #E3F4EA;
+  --warning: #D99428;
+  --warning-light: #FFF3DB;
+  --danger: #B42318;
+  --danger-light: #FCE8E6;
+
+  /* Constants */
+  --text-on-image: #FFFFFF;
+  --overlay-dark: #000000;
+}
+
+/* ==============================
+   DARK THEME
+   ============================== */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-primary: #050505;
+  --bg-secondary: #0B0B0C;
+  --bg-tertiary: #171719;
+  --bg-card: #101011;
+  --bg-input: #151517;
+
+  /* Text */
+  --text-primary: #F2F2F2;
+  --text-secondary: #B9B9BD;
+  --text-muted: #8D8D93;
+  --text-light: #66666C;
+
+  /* Borders */
+  --border-color: #35141A;
+  --border-light: #241014;
+  --border-focus: #FF3B47;
+
+  /* Brand Colors */
+  --accent-primary: #E5101F;
+  --accent-primary-dark: #FF3B47;
+  --accent-primary-light: #FF6670;
+  --accent-secondary: #A30712;
+  --accent-tertiary: #5C0309;
+  --accent-ultra-light: #2A070B;
+
+  /* Status Colors */
+  --success: #4CC38A;
+  --success-light: #10291D;
+  --warning: #F0B84B;
+  --warning-light: #3A2C12;
+  --danger: #FF8A75;
+  --danger-light: #3B1712;
+}
