@@ -154,3 +154,83 @@
 :global([data-theme="dark"]) .input[type="time"] {
   color-scheme: dark;
 }
+
+
+
+/* ---------- Service Mode Tabs + Package Dropdown row ---------- */
+.modeRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-sm);
+  align-items: end;
+}
+
+.modeTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  height: 50px;
+}
+
+.modeTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 14px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-bold);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modeTab:hover {
+  color: var(--text-primary);
+}
+
+.modeTabActive {
+  background: var(--accent-primary);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(213, 15, 29, 0.35);
+}
+
+.packageSelect {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Responsive for tabs + package row */
+@media (max-width: 640px) {
+  .modeRow {
+    grid-template-columns: 1fr;
+  }
+  .modeTabs {
+    width: 100%;
+    justify-content: center;
+  }
+  .modeTab {
+    flex: 1;
+    justify-content: center;
+  }
+}
+

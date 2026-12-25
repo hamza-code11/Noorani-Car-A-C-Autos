@@ -9,7 +9,7 @@ export const BRAND = {
     dark: "/logo/light.png",
     alt: "Noorani Car A/C & Autos",
   },
-  phone: "923101132039",
+  phone: "+923101132039",
   email: "info@nooraniautos.com",
   social: {
     facebook: "https://www.facebook.com/noorani.car.ac.autos",
@@ -18,3 +18,4 @@ export const BRAND = {
     youtube: "https://youtube.com/@yourchannel",
   },
 };
+

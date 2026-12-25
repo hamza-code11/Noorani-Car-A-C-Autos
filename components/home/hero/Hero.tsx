@@ -26,6 +26,14 @@ function Svg({
   );
 }
 
+function HomeIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 3L2 12h3v9h6v-6h2v6h6v-9h3L12 3z" />
+    </Svg>
+  );
+}
+
 function WrenchIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -66,9 +74,9 @@ function ClockIcon(props: IconProps) {
 }
 
 const TRUST = [
-  { Icon: WrenchIcon, title: "Professional", sub: "Mechanics" },
+  { Icon: HomeIcon, title: "Home Service", sub: "Available" },
+  { Icon: WrenchIcon, title: "Expert", sub: "Technicians" },
   { Icon: ShieldAltIcon, title: "Genuine", sub: "Spare Parts" },
-  { Icon: ClockIcon, title: "Fast & Reliable", sub: "Service" },
 ];
 
 export default function Hero() {
@@ -84,19 +92,19 @@ export default function Hero() {
         <div className={styles.container}>
           <div className={styles.content}>
             <p className={styles.eyebrow}>
-              YOUR TRUSTED AUTO SERVICE CENTER
+              YOUR TRUSTED AUTO SERVICE CENTER — NOW AT YOUR DOORSTEP
               <span className={styles.eyebrowLine} />
             </p>
 
             <h1 className={styles.title}>
               CAR REPAIR &amp;
-              <span>MAINTENANCE</span>
+              <span>HOME SERVICE</span>
             </h1>
 
             <p className={styles.tagline}>
-              Expert Service. Genuine Parts.
+              Doorstep Service. Genuine Parts.
               <br />
-              Complete Care.
+              Complete Care — Wherever You Are.
             </p>
 
             <ul className={styles.trust}>
@@ -114,8 +122,8 @@ export default function Hero() {
             </ul>
 
             <div className={styles.actions}>
-              <Link href="/book-service" className={styles.primaryBtn}>
-                Book Service <span aria-hidden="true">→</span>
+              <Link href="/book-service?mode=home" className={styles.primaryBtn}>
+                Book Home Service <span aria-hidden="true">→</span>
               </Link>
               <Link href="/services" className={styles.secondaryBtn}>
                 Explore Services <span aria-hidden="true">▷</span>

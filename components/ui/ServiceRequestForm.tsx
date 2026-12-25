@@ -12,6 +12,8 @@ import {
   ClockIcon,
   CalendarIcon,
   BoxIcon,
+  HomeIcon,
+  StoreIcon,
 } from "@/config/serviceIcons";
 import styles from "./ServiceRequestForm.module.css";
 import { SERVICES } from "@/config/services";
@@ -29,9 +31,8 @@ const DAYS = [
 ];
 
 const SERVICE_MODES = [
-  { value: "home", label: "Home Service" },
-  { value: "shop", label: "Shop Service" },
-  { value: "package", label: "Package" },
+  { value: "home", label: "Home Service", Icon: HomeIcon },
+  { value: "shop", label: "Shop Service", Icon: StoreIcon },
 ];
 
 function formatTime(value: string) {
@@ -49,8 +50,11 @@ export default function ServiceRequestForm() {
   const searchParams = useSearchParams();
   const pkgId = searchParams.get("package");
   const serviceSlug = searchParams.get("service");
+  const modeParam = searchParams.get("mode");
 
-  const initialPackage = PACKAGES.find((p) => p.id === pkgId) || PACKAGES[0];
+  const initialPackage = pkgId
+    ? PACKAGES.find((p) => p.id === pkgId) || null
+    : null;
   const initialService =
     SERVICES.find((s) => s.slug === serviceSlug) || SERVICES[0];
 
@@ -62,31 +66,37 @@ export default function ServiceRequestForm() {
   const [car, setCar] = useState("");
   const [day, setDay] = useState("Monday");
   const [time, setTime] = useState("");
-  const [mode, setMode] = useState(pkgId ? "package" : "shop");
-  const [selectedPackage, setSelectedPackage] = useState(initialPackage.name);
+  const [mode, setMode] = useState<"home" | "shop">(
+    modeParam === "home" ? "home" : "shop"
+  );
+  const [selectedPackage, setSelectedPackage] = useState(
+    initialPackage ? initialPackage.name : ""
+  );
   const [note, setNote] = useState("");
 
   // Sync package from URL query
   useEffect(() => {
     if (!pkgId) return;
     const found = PACKAGES.find((p) => p.id === pkgId);
-    if (found) {
-      setMode("package");
-      setSelectedPackage(found.name);
-    }
+    if (found) setSelectedPackage(found.name);
   }, [pkgId]);
 
   // Sync service from URL query
   useEffect(() => {
     if (!serviceSlug) return;
     const found = SERVICES.find((s) => s.slug === serviceSlug);
-    if (found) {
-      setService(found.title);
-    }
+    if (found) setService(found.title);
   }, [serviceSlug]);
 
+  // Sync mode from URL query
+  useEffect(() => {
+    if (modeParam === "home" || modeParam === "shop") {
+      setMode(modeParam);
+    }
+  }, [modeParam]);
+
   const isOther = service === "Other";
-  const isPackage = mode === "package";
+  const isPackage = !!selectedPackage;
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -107,11 +117,12 @@ export default function ServiceRequestForm() {
 
     if (email.trim()) lines.push(`*Email:* ${email.trim()}`);
 
-    lines.push(`*Service:* ${finalService}`);
     lines.push(`*Service Type:* ${modeLabel}`);
 
     if (isPackage) {
       lines.push(`*Package:* ${selectedPackage}`);
+    } else {
+      lines.push(`*Service:* ${finalService}`);
     }
 
     lines.push(`*Car Model:* ${car.trim() || "Not specified"}`);
@@ -140,6 +151,7 @@ export default function ServiceRequestForm() {
         </p>
       </div>
 
+      {/* Name + Phone */}
       <div className={styles.fieldGroup}>
         <label className={styles.label}>
           Full Name
@@ -172,6 +184,7 @@ export default function ServiceRequestForm() {
         </label>
       </div>
 
+      {/* Email */}
       <label className={styles.label}>
         Email (optional)
         <div className={styles.inputWrap}>
@@ -186,29 +199,28 @@ export default function ServiceRequestForm() {
         </div>
       </label>
 
-      {/* Service Mode */}
-      <label className={styles.label}>
-        Service Type
-        <div className={styles.inputWrap}>
-          <WrenchIcon size={14} className={styles.inputIcon} />
-          <select
-            className={styles.input}
-            value={mode}
-            onChange={(e) => setMode(e.target.value)}
-          >
-            {SERVICE_MODES.map((m) => (
-              <option key={m.value} value={m.value}>
-                {m.label}
-              </option>
-            ))}
-          </select>
+      {/* Service Type Tabs + Package Dropdown (same row) */}
+      <div className={styles.modeRow}>
+        <div className={styles.modeTabs} role="tablist" aria-label="Service Type">
+          {SERVICE_MODES.map(({ value, label, Icon }) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={mode === value}
+              className={`${styles.modeTab} ${
+                mode === value ? styles.modeTabActive : ""
+              }`}
+              onClick={() => setMode(value as "home" | "shop")}
+            >
+              <Icon size={14} />
+              {label}
+            </button>
+          ))}
         </div>
-      </label>
 
-      {/* If Package selected → package dropdown */}
-      {isPackage ? (
-        <label className={styles.label}>
-          Select Package
+        <label className={styles.packageSelect}>
+          <span className={styles.srOnly}>Select Package</span>
           <div className={styles.inputWrap}>
             <BoxIcon size={14} className={styles.inputIcon} />
             <select
@@ -216,6 +228,7 @@ export default function ServiceRequestForm() {
               value={selectedPackage}
               onChange={(e) => setSelectedPackage(e.target.value)}
             >
+              <option value="">None — individual service</option>
               {PACKAGES.map((pkg) => (
                 <option key={pkg.id} value={pkg.name}>
                   {pkg.name} — {pkg.price}
@@ -224,7 +237,10 @@ export default function ServiceRequestForm() {
             </select>
           </div>
         </label>
-      ) : (
+      </div>
+
+      {/* Service + Car Model (only when no package selected) */}
+      {!isPackage && (
         <div className={styles.fieldGroup}>
           <label className={styles.label}>
             Service
@@ -261,7 +277,7 @@ export default function ServiceRequestForm() {
         </div>
       )}
 
-      {/* If package selected, still need car model */}
+      {/* Car Model only (when package selected) */}
       {isPackage && (
         <label className={styles.label}>
           Car Model
@@ -332,7 +348,7 @@ export default function ServiceRequestForm() {
         </label>
       </div>
 
-      {/* Full-width note, no icon */}
+      {/* Additional note */}
       <label className={styles.label}>
         Additional Note (optional)
         <textarea
