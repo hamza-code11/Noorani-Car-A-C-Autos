@@ -1,7 +1,8 @@
+// src/components/ThemeToggle.tsx
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiMoon, FiSun } from "react-icons/fi";
+import { MoonIcon, SunIcon } from "@/config/serviceIcons";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState("dark");
@@ -27,7 +28,7 @@ export default function ThemeToggle() {
       className="theme-toggle"
       aria-label="Toggle theme"
     >
-      {theme === "light" ? <FiMoon size={18} /> : <FiSun size={18} />}
+      {theme === "light" ? <MoonIcon size={18} /> : <SunIcon size={18} />}
     </button>
   );
 }

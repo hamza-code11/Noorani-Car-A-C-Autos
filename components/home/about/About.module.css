@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 520px;
   /* Full width banner image — apna exact path lagayein */
-  background: url("/about/02.jpeg") center / cover no-repeat;
+  background: url("/about/02.webp") center / cover no-repeat;
   overflow: hidden;
 }
 

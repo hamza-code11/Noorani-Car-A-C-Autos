@@ -2,8 +2,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaArrowUp } from "react-icons/fa";
 import styles from "./BackToTop.module.css";
+import { ArrowUpIcon } from "@/config/serviceIcons";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -52,7 +52,7 @@ export default function BackToTop() {
         />
       </svg>
 
-      <FaArrowUp size={16} className={styles.icon} />
+      <ArrowUpIcon size={16} className={styles.icon} />
     </button>
   );
 }

@@ -1,3 +1,4 @@
+// src/components/layout/footer/Footer.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,11 +7,11 @@ import Image from "next/image";
 import styles from "./Footer.module.css";
 import { BRAND } from "@/config/brand";
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaWhatsapp,
-  FaYoutube,
-} from "react-icons/fa";
+  FacebookIcon,
+  InstagramIcon,
+  WhatsappIcon,
+  YoutubeIcon,
+} from "@/config/serviceIcons";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -39,10 +40,10 @@ const SHOP_LOCATIONS = [
 ];
 
 const SOCIAL_LINKS = [
-  { icon: FaFacebookF, href: BRAND.social.facebook, label: "Facebook" },
-  { icon: FaInstagram, href: BRAND.social.instagram, label: "Instagram" },
-  { icon: FaWhatsapp, href: BRAND.social.whatsapp, label: "WhatsApp" },
-  { icon: FaYoutube, href: BRAND.social.youtube, label: "YouTube" },
+  { icon: FacebookIcon, href: BRAND.social.facebook, label: "Facebook" },
+  { icon: InstagramIcon, href: BRAND.social.instagram, label: "Instagram" },
+  { icon: WhatsappIcon, href: BRAND.social.whatsapp, label: "WhatsApp" },
+  { icon: YoutubeIcon, href: BRAND.social.youtube, label: "YouTube" },
 ];
 
 export default function Footer() {
@@ -107,7 +108,7 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div className={styles.col}>
-          <h3 className={styles.colTitle}>Quick Links</h3>
+          <h2 className={styles.colTitle}>Quick Links</h2>
           <ul className={styles.list}>
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
@@ -121,7 +122,7 @@ export default function Footer() {
 
         {/* Services */}
         <div className={styles.col}>
-          <h3 className={styles.colTitle}>Our Services</h3>
+          <h2 className={styles.colTitle}>Our Services</h2>
           <ul className={styles.list}>
             {SERVICES.map((service) => (
               <li key={service}>
@@ -135,7 +136,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div className={styles.col}>
-          <h3 className={styles.colTitle}>Get In Touch</h3>
+          <h2 className={styles.colTitle}>Get In Touch</h2>
           <ul className={styles.contactList}>
             {SHOP_LOCATIONS.map((shop) => (
               <li key={shop.label}>

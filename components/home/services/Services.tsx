@@ -3,45 +3,23 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  FaSnowflake,
-  FaCogs,
-  FaShieldAlt,
-  FaSearch,
-  FaWrench,
-  FaOilCan,
-  FaPaintRoller,
-  FaWind,
-  FaCheckCircle,
-  FaArrowRight,
-  FaCalendarCheck,
-} from "react-icons/fa";
-import { GiCarWheel, GiGearStickPattern } from "react-icons/gi";
 import styles from "./Services.module.css";
 import { SERVICES } from "@/config/services";
-
-const ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
-  snowflake: FaSnowflake,
-  cogs: FaCogs,
-  brake: GiCarWheel,
-  catalyst: FaWind,
-  scan: FaSearch,
-  wrench: FaWrench,
-  oil: FaOilCan,
-  suspension: GiGearStickPattern,
-  paint: FaPaintRoller,
-  shield: FaShieldAlt,
-};
+import {
+  ServiceIconMap,
+  CheckCircleIcon,
+  ArrowRightIcon,
+  CalendarCheckIcon,
+} from "@/config/serviceIcons";
 
 export default function Services() {
   const [activeIndex, setActiveIndex] = useState(0);
   const router = useRouter();
 
   const active = SERVICES[activeIndex];
-  const ActiveIcon = ICONS[active.icon] || FaWrench;
+  const ActiveIcon = ServiceIconMap[active.icon] || ServiceIconMap.wrench;
 
   function handleBook() {
-    // Book-service page open karo — service slug query mein bhejo
     router.push(`/book-service?service=${encodeURIComponent(active.slug)}`);
   }
 
@@ -73,7 +51,7 @@ export default function Services() {
 
             <div className={styles.tabList}>
               {SERVICES.map((service, idx) => {
-                const Icon = ICONS[service.icon] || FaWrench;
+                const Icon = ServiceIconMap[service.icon] || ServiceIconMap.wrench;
                 const isActive = idx === activeIndex;
 
                 return (
@@ -92,7 +70,7 @@ export default function Services() {
                       <Icon size={18} />
                     </span>
                     <span className={styles.tabLabel}>{service.title}</span>
-                    <FaArrowRight size={12} className={styles.tabArrow} />
+                    <ArrowRightIcon size={12} className={styles.tabArrow} />
                   </button>
                 );
               })}
@@ -121,7 +99,7 @@ export default function Services() {
               <ul className={styles.featureList}>
                 {active.features.map((f) => (
                   <li key={f}>
-                    <FaCheckCircle size={14} />
+                    <CheckCircleIcon size={14} />
                     {f}
                   </li>
                 ))}
@@ -134,7 +112,7 @@ export default function Services() {
                 className={styles.whatsappBtn}
                 onClick={handleBook}
               >
-                <FaCalendarCheck size={18} />
+                <CalendarCheckIcon size={18} />
                 Book Service
               </button>
             </div>

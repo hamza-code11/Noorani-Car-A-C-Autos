@@ -1,42 +1,42 @@
 // src/components/home/why/WhyChooseUs.tsx
 import {
-  FaWrench,
-  FaShieldAlt,
-  FaClock,
-  FaStore,
-  FaCogs,
-  FaCheckCircle,
-} from "react-icons/fa";
+  WrenchIcon,
+  ShieldAltIcon,
+  ClockIcon,
+  StoreIcon,
+  CogsIcon,
+  CheckCircleIcon,
+} from "@/config/serviceIcons";
 import styles from "./WhyChooseUs.module.css";
 
 const REASONS = [
   {
-    Icon: FaWrench,
+    Icon: WrenchIcon,
     title: "Skilled Technicians",
     desc: "Experienced mechanics who diagnose and repair all car makes with precision.",
   },
   {
-    Icon: FaShieldAlt,
+    Icon: ShieldAltIcon,
     title: "Genuine Parts",
     desc: "We use genuine and quality parts — no cheap substitutes that fail early.",
   },
   {
-    Icon: FaClock,
+    Icon: ClockIcon,
     title: "Fast & Reliable",
     desc: "Quick turnaround without compromising quality. Your car back on the road sooner.",
   },
   {
-    Icon: FaStore,
+    Icon: StoreIcon,
     title: "Two Shops",
     desc: "Two convenient locations to serve you — repair, service, and genuine parts under one roof.",
   },
   {
-    Icon: FaCogs,
+    Icon: CogsIcon,
     title: "Modern Diagnostics",
     desc: "Computerized scanning and modern tools for accurate fault detection.",
   },
   {
-    Icon: FaCheckCircle,
+    Icon: CheckCircleIcon,
     title: "Honest Work",
     desc: "Transparent pricing and only what your car actually needs — no upselling.",
   },

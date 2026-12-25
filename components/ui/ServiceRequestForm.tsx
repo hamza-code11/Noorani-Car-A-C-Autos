@@ -4,15 +4,15 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
-  FaUser,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaCarSide,
-  FaWrench,
-  FaClock,
-  FaCalendarAlt,
-  FaBoxOpen,
-} from "react-icons/fa";
+  UserIcon,
+  PhoneIcon,
+  EnvelopeIcon,
+  CarIcon,
+  WrenchIcon,
+  ClockIcon,
+  CalendarIcon,
+  BoxIcon,
+} from "@/config/serviceIcons";
 import styles from "./ServiceRequestForm.module.css";
 import { SERVICES } from "@/config/services";
 import { PACKAGES } from "@/config/packages";
@@ -144,7 +144,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Full Name
           <div className={styles.inputWrap}>
-            <FaUser size={14} className={styles.inputIcon} />
+            <UserIcon size={14} className={styles.inputIcon} />
             <input
               type="text"
               className={styles.input}
@@ -159,7 +159,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Phone Number
           <div className={styles.inputWrap}>
-            <FaPhoneAlt size={14} className={styles.inputIcon} />
+            <PhoneIcon size={14} className={styles.inputIcon} />
             <input
               type="tel"
               className={styles.input}
@@ -175,7 +175,7 @@ export default function ServiceRequestForm() {
       <label className={styles.label}>
         Email (optional)
         <div className={styles.inputWrap}>
-          <FaEnvelope size={14} className={styles.inputIcon} />
+          <EnvelopeIcon size={14} className={styles.inputIcon} />
           <input
             type="email"
             className={styles.input}
@@ -190,7 +190,7 @@ export default function ServiceRequestForm() {
       <label className={styles.label}>
         Service Type
         <div className={styles.inputWrap}>
-          <FaWrench size={14} className={styles.inputIcon} />
+          <WrenchIcon size={14} className={styles.inputIcon} />
           <select
             className={styles.input}
             value={mode}
@@ -210,7 +210,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Select Package
           <div className={styles.inputWrap}>
-            <FaBoxOpen size={14} className={styles.inputIcon} />
+            <BoxIcon size={14} className={styles.inputIcon} />
             <select
               className={styles.input}
               value={selectedPackage}
@@ -229,7 +229,7 @@ export default function ServiceRequestForm() {
           <label className={styles.label}>
             Service
             <div className={styles.inputWrap}>
-              <FaWrench size={14} className={styles.inputIcon} />
+              <WrenchIcon size={14} className={styles.inputIcon} />
               <select
                 className={styles.input}
                 value={service}
@@ -248,7 +248,7 @@ export default function ServiceRequestForm() {
           <label className={styles.label}>
             Car Model
             <div className={styles.inputWrap}>
-              <FaCarSide size={14} className={styles.inputIcon} />
+              <CarIcon size={14} className={styles.inputIcon} />
               <input
                 type="text"
                 className={styles.input}
@@ -266,7 +266,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Car Model
           <div className={styles.inputWrap}>
-            <FaCarSide size={14} className={styles.inputIcon} />
+            <CarIcon size={14} className={styles.inputIcon} />
             <input
               type="text"
               className={styles.input}
@@ -298,7 +298,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Preferred Day
           <div className={styles.inputWrap}>
-            <FaCalendarAlt size={14} className={styles.inputIcon} />
+            <CalendarIcon size={14} className={styles.inputIcon} />
             <select
               className={styles.input}
               value={day}
@@ -320,7 +320,7 @@ export default function ServiceRequestForm() {
         <label className={styles.label}>
           Preferred Time
           <div className={styles.inputWrap}>
-            <FaClock size={14} className={styles.inputIcon} />
+            <ClockIcon size={14} className={styles.inputIcon} />
             <input
               type="time"
               className={styles.input}

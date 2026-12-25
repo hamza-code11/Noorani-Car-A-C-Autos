@@ -4,7 +4,11 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { FaCheckCircle, FaTimes, FaExpand } from "react-icons/fa";
+import {
+  CheckCircleIcon,
+  CloseIcon,
+  ExpandIcon,
+} from "@/config/serviceIcons";
 import styles from "./PackageCard.module.css";
 
 export type ServicePackage = {
@@ -62,7 +66,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
             className={styles.image}
           />
           <span className={styles.expandIcon} aria-hidden="true">
-            <FaExpand size={13} />
+            <ExpandIcon size={13} />
           </span>
         </button>
 
@@ -73,7 +77,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
           <ul className={styles.list}>
             {pkg.includes.map((item) => (
               <li key={item}>
-                <FaCheckCircle size={12} />
+                <CheckCircleIcon size={12} />
                 {item}
               </li>
             ))}
@@ -107,7 +111,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
             onClick={() => setOpen(false)}
             aria-label="Close image"
           >
-            <FaTimes size={20} />
+            <CloseIcon size={20} />
           </button>
 
           <div
