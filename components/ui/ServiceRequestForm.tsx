@@ -199,28 +199,35 @@ export default function ServiceRequestForm() {
         </div>
       </label>
 
-      {/* Service Type Tabs + Package Dropdown (same row) */}
+            {/* Service Type Tabs + Package Dropdown (same row with labels) */}
       <div className={styles.modeRow}>
-        <div className={styles.modeTabs} role="tablist" aria-label="Service Type">
-          {SERVICE_MODES.map(({ value, label, Icon }) => (
-            <button
-              key={value}
-              type="button"
-              role="tab"
-              aria-selected={mode === value}
-              className={`${styles.modeTab} ${
-                mode === value ? styles.modeTabActive : ""
-              }`}
-              onClick={() => setMode(value as "home" | "shop")}
-            >
-              <Icon size={14} />
-              {label}
-            </button>
-          ))}
+        <div className={styles.modeCol}>
+          <span className={styles.modeLabel}>Service Type</span>
+          <div
+            className={styles.modeTabs}
+            role="tablist"
+            aria-label="Service Type"
+          >
+            {SERVICE_MODES.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={mode === value}
+                className={`${styles.modeTab} ${
+                  mode === value ? styles.modeTabActive : ""
+                }`}
+                onClick={() => setMode(value as "home" | "shop")}
+              >
+                <Icon size={14} />
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <label className={styles.packageSelect}>
-          <span className={styles.srOnly}>Select Package</span>
+          <span className={styles.modeLabel}>Select Package</span>
           <div className={styles.inputWrap}>
             <BoxIcon size={14} className={styles.inputIcon} />
             <select
@@ -228,7 +235,7 @@ export default function ServiceRequestForm() {
               value={selectedPackage}
               onChange={(e) => setSelectedPackage(e.target.value)}
             >
-              <option value="">None — individual service</option>
+              <option value="">None</option>
               {PACKAGES.map((pkg) => (
                 <option key={pkg.id} value={pkg.name}>
                   {pkg.name} — {pkg.price}
@@ -238,6 +245,7 @@ export default function ServiceRequestForm() {
           </div>
         </label>
       </div>
+
 
       {/* Service + Car Model (only when no package selected) */}
       {!isPackage && (

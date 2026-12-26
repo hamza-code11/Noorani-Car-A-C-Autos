@@ -6,13 +6,15 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./Navbar.module.css";
 import ThemeToggle from "@/components/ThemeToggle";
+import TopBar from "@/components/layout/topbar/TopBar";
 import { BRAND } from "@/config/brand";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Parts", href: "/parts" },
+  { label: "Packages", href: "/packages" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -66,6 +68,7 @@ export default function Navbar() {
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      <TopBar />
       <div className={styles.container}>
         {/* Logo */}
         <Link href="/" className={styles.logo} onClick={closeMenu}>

@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title: `Book a Service | ${BRAND.name}`,
   description:
     "Book your car service online — fill the form and send your request on WhatsApp. Our team will contact you directly.",
-};
+  alternates: { canonical: "/book-service" },
+  };
 
 export default function BookServicePage() {
   return (

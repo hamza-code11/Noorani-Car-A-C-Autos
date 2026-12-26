@@ -34,11 +34,6 @@ const SERVICES = [
   "Insurance Claim",
 ];
 
-const SHOP_LOCATIONS = [
-  { label: "Shop 1", address: "Main Road, Your City" },
-  { label: "Shop 2", address: "Second Branch, Your City" },
-];
-
 const SOCIAL_LINKS = [
   { icon: FacebookIcon, href: BRAND.social.facebook, label: "Facebook" },
   { icon: InstagramIcon, href: BRAND.social.instagram, label: "Instagram" },
@@ -138,16 +133,14 @@ export default function Footer() {
         <div className={styles.col}>
           <h2 className={styles.colTitle}>Get In Touch</h2>
           <ul className={styles.contactList}>
-            {SHOP_LOCATIONS.map((shop) => (
-              <li key={shop.label}>
-                <span className={styles.contactLabel}>{shop.label}</span>
-                <span>{shop.address}</span>
-              </li>
-            ))}
+            <li>
+              <span className={styles.contactLabel}>Address</span>
+              <span>{BRAND.shop}</span>
+            </li>
             <li>
               <span className={styles.contactLabel}>Phone</span>
               <a
-                href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+                href={`tel:${BRAND.phone.replace(/[^\d+]/g, "")}`}
                 className={styles.link}
               >
                 {BRAND.phone}

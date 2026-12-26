@@ -161,8 +161,23 @@
 .modeRow {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   align-items: end;
+}
+
+.modeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modeLabel {
+  font-family: var(--font-bold);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
 }
 
 .modeTabs {
@@ -207,22 +222,15 @@
 .packageSelect {
   display: flex;
   flex-direction: column;
+  gap: 8px;
   min-width: 0;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* Responsive for tabs + package row */
+/* Responsive */
 @media (max-width: 640px) {
   .modeRow {
     grid-template-columns: 1fr;
+    gap: var(--spacing-md);
   }
   .modeTabs {
     width: 100%;
@@ -233,4 +241,3 @@
     justify-content: center;
   }
 }
-
