@@ -32,11 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     siteName: "Noorani Car A/C & Autos",
-    images: ["/logo/light.png"],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/logo/light.png"],
   },
 };
 
