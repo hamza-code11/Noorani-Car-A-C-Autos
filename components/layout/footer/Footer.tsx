@@ -38,7 +38,7 @@ const SOCIAL_LINKS = [
   { icon: FacebookIcon, href: BRAND.social.facebook, label: "Facebook" },
   { icon: InstagramIcon, href: BRAND.social.instagram, label: "Instagram" },
   { icon: WhatsappIcon, href: BRAND.social.whatsapp, label: "WhatsApp" },
-  { icon: YoutubeIcon, href: BRAND.social.youtube, label: "YouTube" },
+  // { icon: YoutubeIcon, href: BRAND.social.youtube, label: "YouTube" },
 ];
 
 export default function Footer() {
