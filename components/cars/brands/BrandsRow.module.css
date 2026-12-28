@@ -1,0 +1,213 @@
+/* src/components/cars/brands/BrandsRow.module.css */
+.section {
+  padding: var(--spacing-md) 0;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  margin-bottom: var(--spacing-md);
+}
+
+.title {
+  font-family: var(--font-extrabold);
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.title span {
+  color: var(--accent-primary);
+}
+
+.subtitle {
+  max-width: 520px;
+  font-family: var(--font-regular);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ---------- Marquee wrapper with arrows ---------- */
+.marqueeWrap {
+  position: relative;
+}
+
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: max-content;
+  padding: 0 20px;
+  will-change: transform;
+}
+
+/* ---------- Arrows ---------- */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.arrowLeft {
+  left: 12px;
+}
+
+.arrowRight {
+  right: 12px;
+}
+
+.arrow:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+.arrowLeftIcon {
+  transform: rotate(180deg);
+}
+
+.marqueeWrap:hover .arrow {
+  opacity: 1;
+}
+
+.arrow:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Items ---------- */
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logoWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 124px;
+  height: 124px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0px; /* reduced padding — logo fills box */
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.item:hover .logoWrap {
+  border-color: var(--accent-primary);
+}
+
+/* Image fills the box */
+.logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.name {
+  font-family: var(--font-bold);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .track {
+    gap: 32px;
+  }
+  .logoWrap {
+    width: 104px;
+    height: 104px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+  .track {
+    gap: 24px;
+  }
+  .logoWrap {
+    width: 88px;
+    height: 88px;
+    padding: 4px;
+  }
+  .name {
+    font-size: 10px;
+  }
+  .arrow {
+    opacity: 1;
+    width: 36px;
+    height: 36px;
+  }
+  .arrowLeft {
+    left: 6px;
+  }
+  .arrowRight {
+    right: 6px;
+  }
+}

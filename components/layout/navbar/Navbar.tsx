@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { label: "Parts", href: "/parts" },
   { label: "Packages", href: "/packages" },
   { label: "Contact", href: "/contact" },
+  { label: "Car Buy & Sell", href: "/cars" },
 ];
 
 export default function Navbar() {
